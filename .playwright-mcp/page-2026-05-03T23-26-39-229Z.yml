@@ -1,0 +1,7 @@
+- generic [ref=e34]:
+  - paragraph [ref=e35]: Player 1 of 4
+  - heading "Alice" [level=2] [ref=e36]
+  - generic [ref=e37]:
+    - paragraph [ref=e38]: Make sure no one else can see the screen.
+    - paragraph [ref=e39]: Tap below when you're ready.
+  - button "Show my word" [ref=e40] [cursor=pointer]

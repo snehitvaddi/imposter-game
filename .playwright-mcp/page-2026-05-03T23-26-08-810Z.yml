@@ -1,0 +1,18 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - heading "Imposter" [level=1] [ref=e6]
+    - paragraph [ref=e7]: A chaotic, grown‑up guessing game
+  - generic [ref=e8]:
+    - heading "Players" [level=2] [ref=e9]
+    - list [ref=e10]:
+      - listitem [ref=e11]: Add at least 3 players to start.
+    - generic [ref=e12]:
+      - textbox "Player name" [ref=e13]
+      - button "Add" [ref=e14] [cursor=pointer]
+  - generic [ref=e16] [cursor=pointer]:
+    - generic [ref=e17]:
+      - strong [ref=e18]: Spicy Mode
+      - text: · 18+ humor — playful, not explicit
+    - checkbox "Spicy Mode · 18+ humor — playful, not explicit" [ref=e19]
+  - button "Start Round" [disabled] [ref=e20]
+  - paragraph [ref=e21]: Pass-and-play · everyone uses this device in turn
