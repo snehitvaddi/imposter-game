@@ -25,10 +25,9 @@ export function Reveal({ state, dispatch }: { state: GameState; dispatch: (a: Ac
         </>
       ) : (
         <>
-          <div className={`card big-card revealed ${isImposter ? 'imposter' : ''}`} data-testid="reveal-word">
+          <div className="card big-card revealed" data-testid="reveal-word">
             <span className="muted small">Your word</span>
             <h1 className="word">{word}</h1>
-            {isImposter && <span className="imposter-badge">You are the Imposter 🤫</span>}
           </div>
           <Button
             className="cta"
