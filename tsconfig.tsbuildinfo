@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/button.tsx","./src/data/wordpairs.ts","./src/game/random.ts","./src/game/reducer.ts","./src/game/types.ts","./src/screens/clues.tsx","./src/screens/lobby.tsx","./src/screens/result.tsx","./src/screens/reveal.tsx","./src/screens/vote.tsx"],"version":"5.9.3"}
