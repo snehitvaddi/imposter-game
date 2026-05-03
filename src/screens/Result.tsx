@@ -35,6 +35,28 @@ export function Result({ state, dispatch }: { state: GameState; dispatch: (a: Ac
     );
   }
 
+  // No-voting mode: just reveal who the imposter was
+  if (accused === undefined || state.result.accusedId === null) {
+    return (
+      <div className="screen result">
+        <h2 data-testid="outcome">The Imposter was…</h2>
+        <div className="card big-card revealed">
+          <h1 className="word">{imposter?.name}</h1>
+        </div>
+        <div className="card panel">
+          <p className="row-between"><span className="muted">Main Word</span><strong>{pair.main}</strong></p>
+          <p className="row-between"><span className="muted">Imposter Word</span><strong>{pair.imposter}</strong></p>
+        </div>
+        <Button className="cta" onClick={() => dispatch({ type: 'NEXT_ROUND' })} data-testid="next-round">
+          Next Round
+        </Button>
+        <Button className="link" variant="ghost" onClick={() => dispatch({ type: 'BACK_TO_LOBBY' })} data-testid="back-to-lobby">
+          Back to Lobby
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="screen result">
       <h2 data-testid="outcome">{outcome === 'IMPOSTER' ? 'Imposter wins! 🤫' : 'Group wins! 🎉'}</h2>

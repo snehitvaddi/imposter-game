@@ -6,6 +6,7 @@ export function Reveal({ state, dispatch }: { state: GameState; dispatch: (a: Ac
   const player = state.players[state.reveal.index];
   const isImposter = player.id === state.round.imposterId;
   const word = isImposter ? state.round.pair.imposter : state.round.pair.main;
+  const hint = isImposter ? state.round.pair.imposterHint : state.round.pair.mainHint;
   const isLast = state.reveal.index === state.players.length - 1;
 
   return (
@@ -28,6 +29,7 @@ export function Reveal({ state, dispatch }: { state: GameState; dispatch: (a: Ac
           <div className="card big-card revealed" data-testid="reveal-word">
             <span className="muted small">Your word</span>
             <h1 className="word">{word}</h1>
+            {hint && <p className="hint" data-testid="reveal-hint">{hint}</p>}
           </div>
           <Button
             className="cta"

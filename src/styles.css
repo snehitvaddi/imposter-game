@@ -158,6 +158,14 @@ body {
 .big-card.revealed { border: 1px solid var(--accent-2); box-shadow: 0 0 0 4px rgba(122,61,255,0.18), var(--shadow); }
 .big-card.imposter { border-color: var(--imposter); box-shadow: 0 0 0 4px rgba(255,93,93,0.18), var(--shadow); }
 .big-card.imposter .word { background: linear-gradient(135deg, #fff, #ffd0d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 280px;
+  line-height: 1.4;
+}
 .imposter-badge {
   margin-top: 8px;
   font-size: 13px; font-weight: 600;

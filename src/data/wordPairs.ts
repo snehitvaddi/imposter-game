@@ -1,4 +1,9 @@
-export type WordPair = { main: string; imposter: string };
+export type WordPair = {
+  main: string;
+  imposter: string;
+  mainHint?: string;
+  imposterHint?: string;
+};
 
 export const normalPairs: WordPair[] = [
   { main: 'Hospital', imposter: 'Injection' },
@@ -8,7 +13,7 @@ export const normalPairs: WordPair[] = [
   { main: 'Gym', imposter: 'Sweat' },
   { main: 'Library', imposter: 'Whisper' },
   { main: 'Casino', imposter: 'Chips' },
-  { main: 'Concert', imposter: 'Encore' },
+  { main: 'Concert', imposter: 'Encore', imposterHint: 'an extra song after the show' },
   { main: 'Kitchen', imposter: 'Knife' },
   { main: 'Zoo', imposter: 'Cage' },
   { main: 'Cinema', imposter: 'Popcorn' },
@@ -18,12 +23,12 @@ export const normalPairs: WordPair[] = [
   { main: 'Park', imposter: 'Swing' },
   { main: 'Forest', imposter: 'Campfire' },
   { main: 'Mountain', imposter: 'Snow' },
-  { main: 'Desert', imposter: 'Mirage' },
+  { main: 'Desert', imposter: 'Mirage', imposterHint: 'an optical illusion of water in the heat' },
   { main: 'River', imposter: 'Raft' },
   { main: 'Restaurant', imposter: 'Tip' },
   { main: 'Train', imposter: 'Ticket' },
-  { main: 'Submarine', imposter: 'Periscope' },
-  { main: 'Castle', imposter: 'Moat' },
+  { main: 'Submarine', imposter: 'Periscope', imposterHint: 'tube used to see above water from below' },
+  { main: 'Castle', imposter: 'Moat', imposterHint: 'water-filled trench around a castle' },
   { main: 'Volcano', imposter: 'Lava' },
   { main: 'Bakery', imposter: 'Flour' },
   { main: 'Garage', imposter: 'Wrench' },
@@ -33,12 +38,12 @@ export const normalPairs: WordPair[] = [
   { main: 'Pirate Ship', imposter: 'Treasure' },
   { main: 'Police Station', imposter: 'Handcuffs' },
   { main: 'Bank', imposter: 'Vault' },
-  { main: 'Factory', imposter: 'Conveyor' },
+  { main: 'Factory', imposter: 'Conveyor', imposterHint: 'moving belt that carries items' },
   { main: 'Stadium', imposter: 'Whistle' },
   { main: 'Theater', imposter: 'Curtain' },
   { main: 'Aquarium', imposter: 'Shark' },
   { main: 'Subway', imposter: 'Tunnel' },
-  { main: 'Igloo', imposter: 'Husky' },
+  { main: 'Igloo', mainHint: 'a snow dome shelter', imposter: 'Husky' },
   { main: 'Studio', imposter: 'Microphone' },
   { main: 'Pharmacy', imposter: 'Pills' },
 ];
@@ -51,7 +56,7 @@ export const spicyPairs: WordPair[] = [
   { main: 'Party', imposter: 'Hangover' },
   { main: 'Dessert', imposter: 'Whipped Cream' },
   { main: 'Date', imposter: 'Wine' },
-  { main: 'Honeymoon', imposter: 'Suite' },
+  { main: 'Honeymoon', imposter: 'Suite', imposterHint: 'a fancy multi-room hotel reservation' },
   { main: 'Pool', imposter: 'Bikini' },
   { main: 'Club', imposter: 'Bouncer' },
   { main: 'Yoga', imposter: 'Stretch' },
@@ -62,9 +67,9 @@ export const spicyPairs: WordPair[] = [
   { main: 'Rooftop', imposter: 'Cocktail' },
   { main: 'Sleepover', imposter: 'Pillow' },
   { main: 'Truth or Dare', imposter: 'Kiss' },
-  { main: 'Lingerie', imposter: 'Lace' },
+  { main: 'Lingerie', mainHint: 'fancy, intimate underwear', imposter: 'Lace' },
   { main: 'Beach Party', imposter: 'Tan Lines' },
-  { main: 'Bachelorette', imposter: 'Veil' },
+  { main: 'Bachelorette', mainHint: 'pre-wedding party for the bride', imposter: 'Veil' },
   { main: 'Speed Dating', imposter: 'Bell' },
   { main: 'Tinder', imposter: 'Swipe' },
   { main: 'Yacht', imposter: 'Champagne' },
@@ -74,14 +79,14 @@ export const spicyPairs: WordPair[] = [
   { main: 'Bonfire', imposter: 'Marshmallow' },
   { main: 'Strip Mall', imposter: 'Neon' },
   { main: 'Rave', imposter: 'Glowstick' },
-  { main: 'Wedding Night', imposter: 'Garter' },
+  { main: 'Wedding Night', imposter: 'Garter', imposterHint: 'lace band worn on the leg under a wedding dress' },
   { main: 'Brunch', imposter: 'Mimosa' },
   { main: 'Salon', imposter: 'Wax' },
   { main: 'Tattoo Parlor', imposter: 'Needle' },
   { main: 'Gym Locker', imposter: 'Towel' },
   { main: 'Costume Party', imposter: 'Mask' },
-  { main: 'Boudoir', imposter: 'Silk' },
-  { main: 'Gondola', imposter: 'Serenade' },
-  { main: 'Speakeasy', imposter: 'Password' },
-  { main: 'Burlesque', imposter: 'Feather' },
+  { main: 'Boudoir', mainHint: 'a private, intimate bedroom', imposter: 'Silk' },
+  { main: 'Gondola', mainHint: 'narrow Venetian boat', imposter: 'Serenade', imposterHint: 'a song sung romantically to someone' },
+  { main: 'Speakeasy', mainHint: 'a hidden, prohibition-era style bar', imposter: 'Password' },
+  { main: 'Burlesque', mainHint: 'a theatrical, playful striptease show', imposter: 'Feather' },
 ];

@@ -44,6 +44,7 @@ export type GameState = {
   phase: Phase;
   players: Player[];
   spicy: boolean;
+  votingEnabled: boolean;
   round: Round | null;
   reveal: RevealState | null;
   clues: CluesState | null;
@@ -57,6 +58,7 @@ export type Action =
   | { type: 'ADD_PLAYER'; name: string }
   | { type: 'REMOVE_PLAYER'; id: string }
   | { type: 'TOGGLE_SPICY' }
+  | { type: 'TOGGLE_VOTING' }
   | { type: 'START_ROUND' }
   | { type: 'REVEAL_TOGGLE' }
   | { type: 'REVEAL_NEXT' }

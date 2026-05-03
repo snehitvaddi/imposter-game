@@ -20,11 +20,13 @@ export function Clues({ state, dispatch }: { state: GameState; dispatch: (a: Act
       </div>
 
       <Button className="cta" onClick={() => dispatch({ type: 'CLUE_NEXT' })} data-testid="clue-next">
-        {state.clues.index === total - 1 && state.clues.pass === 2 ? 'Go to Vote' : 'Next Player'}
+        {state.clues.index === total - 1 && state.clues.pass === 2
+          ? state.votingEnabled ? 'Go to Vote' : 'Reveal Imposter'
+          : 'Next Player'}
       </Button>
 
       <Button className="link" variant="ghost" onClick={() => dispatch({ type: 'GOTO_VOTE' })} data-testid="skip-to-vote">
-        Skip to Vote
+        {state.votingEnabled ? 'Skip to Vote' : 'Skip to Reveal'}
       </Button>
     </div>
   );

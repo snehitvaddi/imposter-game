@@ -6,6 +6,7 @@ export const initialState: GameState = {
   phase: 'LOBBY',
   players: [],
   spicy: false,
+  votingEnabled: false,
   round: null,
   reveal: null,
   clues: null,
@@ -54,6 +55,24 @@ function startRound(state: GameState): GameState {
   };
 }
 
+function endClues(state: GameState): GameState {
+  if (state.votingEnabled) {
+    return {
+      ...state,
+      phase: 'VOTE',
+      clues: null,
+      vote: { votes: {}, currentVoterIndex: 0, order: shuffle(state.players).map((p) => p.id) },
+    };
+  }
+  // No voting — go straight to a reveal-only result
+  return {
+    ...state,
+    phase: 'RESULT',
+    clues: null,
+    result: { accusedId: null, imposterCaught: false, outcome: null },
+  };
+}
+
 function tally(votes: Record<string, string>): { topIds: string[]; counts: Record<string, number> } {
   const counts: Record<string, number> = {};
   for (const target of Object.values(votes)) counts[target] = (counts[target] ?? 0) + 1;
@@ -77,6 +96,8 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, players: state.players.filter((p) => p.id !== action.id) };
     case 'TOGGLE_SPICY':
       return { ...state, spicy: !state.spicy };
+    case 'TOGGLE_VOTING':
+      return { ...state, votingEnabled: !state.votingEnabled };
     case 'START_ROUND':
       return startRound(state);
     case 'REVEAL_TOGGLE':
@@ -98,23 +119,12 @@ export function reducer(state: GameState, action: Action): GameState {
         if (state.clues.pass === 1) {
           return { ...state, clues: { ...state.clues, index: 0, pass: 2 } };
         }
-        // After pass 2, go to vote
-        return {
-          ...state,
-          phase: 'VOTE',
-          clues: null,
-          vote: { votes: {}, currentVoterIndex: 0, order: shuffle(state.players).map((p) => p.id) },
-        };
+        return endClues(state);
       }
       return { ...state, clues: { ...state.clues, index: next } };
     }
     case 'GOTO_VOTE': {
-      return {
-        ...state,
-        phase: 'VOTE',
-        clues: null,
-        vote: { votes: {}, currentVoterIndex: 0, order: shuffle(state.players).map((p) => p.id) },
-      };
+      return endClues(state);
     }
     case 'CAST_VOTE': {
       if (!state.vote || !state.round) return state;

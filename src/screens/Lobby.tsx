@@ -60,6 +60,18 @@ export function Lobby({ state, dispatch }: { state: GameState; dispatch: (a: Act
             data-testid="spicy-toggle"
           />
         </label>
+        <label className="toggle-row" style={{ marginTop: 14 }}>
+          <span>
+            <strong>Voting Round</strong>
+            <span className="muted small"> · {state.votingEnabled ? 'vote to identify the Imposter' : 'just reveal the Imposter at the end'}</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={state.votingEnabled}
+            onChange={() => dispatch({ type: 'TOGGLE_VOTING' })}
+            data-testid="voting-toggle"
+          />
+        </label>
       </section>
 
       <Button
